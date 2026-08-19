@@ -12,7 +12,6 @@ dotenv.config();
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '0.0.0.0';
 const WORKSHOP_ID = process.env.WORKSHOP_ID || 'ai-law-2026';
 const CAPACITY = Number(process.env.WORKSHOP_CAPACITY || 100);
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -380,6 +379,6 @@ mongoose.connect(MONGODB_URI)
       { $setOnInsert: { workshopId: WORKSHOP_ID, capacity: CAPACITY, registeredCount: 0, registrationOpen: true } },
       { upsert: true }
     );
-    app.listen(PORT, HOST, () => console.log(`Workshop app running on ${HOST}:${PORT}`));
+    app.listen(PORT, () => console.log(`Workshop app running on port ${PORT}`));
   })
   .catch((error) => { console.error('MongoDB connection failed:', error.message); process.exit(1); });

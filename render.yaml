@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: legal-ai-workshop
+    name: legal-ai-workshop-v2
     runtime: node
     plan: free
     buildCommand: npm install
@@ -10,7 +10,7 @@ services:
       - key: NODE_VERSION
         value: 20
       - key: WORKSHOP_ID
-        value: ai-law-2026
+        value: ai-law-2026-v2
       - key: WORKSHOP_TITLE
         value: كيفية إدخال واستخدام الذكاء الاصطناعي في القانون (بشكل خاص المحاماة)
       - key: WORKSHOP_CAPACITY
